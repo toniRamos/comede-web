@@ -1,0 +1,173 @@
+/* Mismos colores que la app Comede (marca/README.md). Letra del sistema. */
+
+:root {
+  --fondo: #f5f4f0;
+  --tarjeta: #FFFFFF;
+  --texto: #15171a;
+  --texto-suave: #5f6166;
+  --principal: #5a2d52;
+  --principal-suave: #f1e8ef;
+  --aviso: #B7582A;
+  --aviso-suave: #FFE8D8;
+  --borde: #EFE6EE;
+  --menta: #fdf0d3;
+  --menta-fuerte: #4FA287;
+  --vainilla: #FFF0C2;
+  --rosa: #F9D3DC;
+  --cielo: #D9EBFB;
+  --radio-m: 20px;
+  --radio-l: 28px;
+  --sombra: 0 6px 16px rgba(90, 45, 82, 0.08);
+}
+
+* { box-sizing: border-box; }
+
+html { -webkit-text-size-adjust: 100%; }
+
+body {
+  margin: 0;
+  background: var(--fondo);
+  color: var(--texto);
+  font-family: system-ui, -apple-system, 'Segoe UI', sans-serif;
+  font-size: 17px;
+  line-height: 1.55;
+}
+
+.cabecera {
+  background: var(--fondo-cabecera, var(--principal-suave));
+  border-radius: 0 0 var(--radio-l) var(--radio-l);
+  padding: 28px 20px 40px;
+  text-align: center;
+}
+.cabecera.vainilla { --fondo-cabecera: var(--vainilla); }
+.cabecera.cielo { --fondo-cabecera: var(--cielo); }
+
+.logo {
+  width: 84px;
+  height: 84px;
+  border-radius: 50%;
+  background: var(--tarjeta);
+  box-shadow: var(--sombra);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+.logo img { width: 84px; height: 84px; }
+
+.marca { display: block; margin-top: 10px; font-weight: 800; color: var(--principal); font-size: 15px; letter-spacing: 0.02em; text-decoration: none; }
+
+h1 { font-weight: 800; font-size: 30px; line-height: 1.2; margin: 8px 0 4px; }
+.cabecera p { color: var(--texto-suave); margin: 0 auto; max-width: 34em; }
+
+main { max-width: 720px; margin: -20px auto 0; padding: 0 16px 40px; }
+
+.tarjeta {
+  background: var(--tarjeta);
+  border-radius: var(--radio-m);
+  box-shadow: var(--sombra);
+  padding: 20px 22px;
+  margin-bottom: 16px;
+}
+
+h2 { font-weight: 800; font-size: 20px; margin: 0 0 8px; }
+h3 { font-weight: 700; font-size: 17px; margin: 18px 0 4px; }
+.tarjeta > :last-child { margin-bottom: 0; }
+p { margin: 0 0 10px; }
+ul { padding-left: 1.2em; margin: 0 0 10px; }
+li { margin-bottom: 4px; }
+li::marker { color: var(--menta-fuerte); }
+
+a { color: var(--principal); font-weight: 700; }
+
+.resumen { background: var(--menta); box-shadow: none; }
+.importante { background: var(--aviso-suave); box-shadow: none; }
+.importante h2 { color: var(--aviso); }
+
+details { border-top: 1px solid var(--borde); padding: 12px 0; }
+details:first-of-type { border-top: none; padding-top: 0; }
+summary { font-weight: 700; cursor: pointer; list-style: none; display: flex; justify-content: space-between; gap: 12px; }
+summary::-webkit-details-marker { display: none; }
+summary::after { content: '›'; color: var(--principal); font-weight: 800; transform: rotate(90deg); transition: transform .2s; }
+details[open] summary::after { transform: rotate(-90deg); }
+details p { margin-top: 8px; color: var(--texto); }
+
+.enlaces { display: grid; gap: 12px; }
+.boton {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: var(--tarjeta);
+  border-radius: var(--radio-m);
+  box-shadow: var(--sombra);
+  padding: 18px 22px;
+  text-decoration: none;
+  color: var(--texto);
+}
+.boton strong { display: block; font-weight: 800; font-size: 18px; }
+.boton span { color: var(--texto-suave); font-weight: 400; font-size: 15px; }
+.boton::after { content: '›'; color: var(--principal); font-size: 26px; font-weight: 800; }
+.boton.rosa { background: var(--rosa); box-shadow: none; }
+.boton.cielo { background: var(--cielo); box-shadow: none; }
+
+.fecha { color: var(--texto-suave); font-size: 15px; }
+
+footer { text-align: center; color: var(--texto-suave); font-size: 14px; padding: 8px 16px 32px; }
+footer a { font-weight: 700; }
+
+/* ---------- Portada (index.html y en/index.html) ---------- */
+.portada .cabecera { padding: 36px 20px 56px; position: relative; overflow: hidden; }
+.portada .cabecera::before, .portada .cabecera::after {
+  content: ''; position: absolute; background: #fff; opacity: .7; border-radius: 999px;
+}
+.portada .cabecera::before { width: 120px; height: 40px; top: 34px; right: -20px; box-shadow: -30px -16px 0 -4px #fff; }
+.portada .cabecera::after { width: 70px; height: 24px; top: 92px; left: 8%; opacity: .55; }
+.portada .logo { width: 104px; height: 104px; border-radius: 28px; }
+.portada .logo img { width: 104px; height: 104px; }
+.portada h1 { font-size: clamp(32px, 6vw, 46px); margin-top: 16px; }
+.lema { font-size: clamp(18px, 3vw, 21px); color: var(--texto) !important; font-weight: 700; margin-bottom: 6px !important; }
+.sellos { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin: 18px 0 0; padding: 0; list-style: none; }
+.sellos li { background: #fff; border-radius: 999px; padding: 6px 14px; font-weight: 700; font-size: 14px; margin: 0; box-shadow: var(--sombra); }
+
+.tiendas { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 4px 16px; margin-top: 22px; }
+.tiendas a { display: inline-flex; line-height: 0; }
+.tiendas .apple img { height: 52px; width: auto; }
+/* La insignia de Google trae su propio margen transparente: así las dos se ven del mismo tamaño. */
+.tiendas .google img { height: 77px; width: auto; margin: -12px -12px; }
+
+.portada main { max-width: 980px; }
+
+.pantallas {
+  display: flex; gap: 18px; overflow-x: auto; scroll-snap-type: x mandatory;
+  padding: 20px 16px 26px; margin: 0 -16px; scrollbar-width: none;
+}
+.pantallas::-webkit-scrollbar { display: none; }
+.pantallas figure { flex: 0 0 auto; width: 220px; margin: 0; scroll-snap-align: center; text-align: center; }
+.pantallas img {
+  width: 100%; aspect-ratio: 390 / 844; object-fit: cover; object-position: top; display: block;
+  border: 8px solid #fff; border-radius: 34px; box-shadow: 0 14px 34px rgba(70, 50, 120, .16); background: #fff;
+}
+.pantallas figcaption { font-weight: 700; font-size: 15px; margin-top: 10px; color: var(--texto-suave); }
+@media (min-width: 1000px) { .pantallas { justify-content: center; overflow: visible; } }
+
+.funciones { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 14px; margin: 8px 0 18px; }
+.funcion { border-radius: var(--radio-m); padding: 20px 22px; }
+.funcion h2 { font-size: 19px; margin-bottom: 4px; }
+.funcion p { margin: 0; }
+.funcion.cielo { background: var(--cielo); }
+.funcion.rosa { background: var(--rosa); }
+.funcion.menta { background: var(--menta); }
+.funcion.vainilla { background: var(--vainilla); }
+.funcion.lila { background: var(--principal-suave); }
+.funcion.melocoton { background: var(--aviso-suave); }
+
+.final { text-align: center; padding: 28px 22px; }
+.final h2 { font-size: 24px; }
+.portada .enlaces { grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); margin-top: 18px; }
+/* La de español trae margen solo arriba y abajo. */
+html[lang="es"] .tiendas .google img { height: 68px; margin: -8px 0; }
+@media (max-width: 400px) {
+  .tiendas .apple img { height: 46px; }
+  .tiendas .google img { height: 68px; margin: -11px -11px; }
+  html[lang="es"] .tiendas .google img { height: 60px; margin: -7px 0; }
+}
